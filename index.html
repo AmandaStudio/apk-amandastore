@@ -1,1 +1,970 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AppStore ID - Katalog Aplikasi Android Original & Offline</title>
+  <style>
+    :root {
+      --primary: #01875f;
+      --free-btn: #111827;
+      --free-btn-hover: #374151;
+      --pro-btn: #dc2626;
+      --pro-btn-hover: #b91c1c;
+      --wa-green: #16a34a;
+      --wa-green-hover: #15803d;
+      --bg: #f4f6f8;
+      --card-bg: #ffffff;
+      --surface: #f8f9fa;
+      --text-main: #202124;
+      --text-sub: #5f6368;
+      --border: #dadce0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      padding-bottom: 50px;
+    }
+    /* Header & Pencarian */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 480px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .search-box input:focus {
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 1px 6px rgba(32, 33, 36, 0.15);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Tab Kategori */
+    .categories {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      padding: 9px 18px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-sub);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .cat-btn:hover { background: var(--surface); }
+
+    .cat-btn.active {
+      background: #e6f3ef;
+      color: var(--primary);
+      border-color: #bce3d6;
+      font-weight: 600;
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .section-title { font-size: 1.25rem; font-weight: 700; }
+    .app-count { font-size: 0.85rem; color: var(--text-sub); }
+    /* Grid Kartu Aplikasi */
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    /* Kartu Download */
+    .app-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: 0.2s;
+    }
+
+    .app-card:hover {
+      border-color: #b0b5ba;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
+      transform: translateY(-2px);
+    }
+
+    /* Baris Lencana Atas: Original, Kategori, Offline */
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .badge-original {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+    }
+
+    .badge-category {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #dbeafe;
+    }
+
+    .badge-offline {
+      background: #f3f4f6;
+      color: #374151;
+      border: 1px solid #e5e7eb;
+    }
+
+    /* Info Utama Aplikasi */
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 1.9rem;
+      overflow: hidden;
+    }
+
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .app-info { flex: 1; min-width: 0; }
+
+    .app-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+
+    .app-dev {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+    }
+
+    .app-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    /* Tombol Deskripsi & Fitur serta Tampilan Aplikasi */
+    .btn-preview-info {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .btn-preview-info:hover {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+    }
+
+    /* Area Tombol Download Ganda (Gratis Hitam & Berbayar Merah) */
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .btn-free, .btn-pro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px;
+      border-radius: 8px;
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-free { background-color: var(--free-btn); }
+    .btn-free:hover { background-color: var(--free-btn-hover); }
+
+    .btn-pro { background-color: var(--pro-btn); }
+    .btn-pro:hover { background-color: var(--pro-btn-hover); }
+
+    .btn-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-sub {
+      font-size: 0.72rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    /* Modal Pop-up Umum */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      place-items: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-overlay.active { display: grid; }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 560px;
+      border-radius: 16px;
+      padding: 24px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      animation: popUp 0.2s ease-out;
+    }
+
+    @keyframes popUp {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .modal-header {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-right: 30px;
+    }
+
+    .modal-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.9rem;
+      flex-shrink: 0;
+    }
+    /* Galeri Splash & 3 Screenshot di Pop-up Info */
+    .gallery-section {
+      margin: 16px 0;
+    }
+
+    .gallery-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .media-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+      text-align: center;
+    }
+
+    .media-card img {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-caption {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 5px 4px;
+      color: var(--text-sub);
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+
+    .info-desc-box {
+      background: var(--surface);
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .info-desc-box h4 {
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    .info-desc-box p {
+      font-size: 0.86rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    .feature-list {
+      list-style: none;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    .feature-list li {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    /* Kotak Kelebihan Versi Berbayar di Pop-up Pro */
+    .pro-highlight-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .pro-highlight-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #fecaca;
+    }
+
+    .pro-badge-title {
+      font-weight: 700;
+      color: var(--pro-btn);
+      font-size: 1rem;
+    }
+
+    .pro-price-tag {
+      background: var(--pro-btn);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .pro-list {
+      list-style: none;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .pro-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .btn-wa-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px;
+      border-radius: 10px;
+      background-color: var(--wa-green);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn-wa-cta:hover {
+      background-color: var(--wa-green-hover);
+    }
+
+    @media (max-width: 600px) {
+      header { flex-wrap: wrap; }
+      .search-box { order: 3; max-width: 100%; width: 100%; }
+      .media-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="logo">
+      <div class="logo-icon">▶</div>
+      <span>AppStore ID</span>
+    </a>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Cari aplikasi, game, alat, atau kategori..." />
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Filter 5 Kategori -->
+    <div class="categories" id="categoryBar">
+      <button class="cat-btn active" data-cat="Semua">Semua Kategori</button>
+      <button class="cat-btn" data-cat="Permainan">🎮 Permainan</button>
+      <button class="cat-btn" data-cat="Pendidikan">🎓 Pendidikan</button>
+      <button class="cat-btn" data-cat="Religi">🕌 Religi</button>
+      <button class="cat-btn" data-cat="Tools">🛠️ Tools</button>
+      <button class="cat-btn" data-cat="Bisnis">💼 Bisnis</button>
+    </div>
+
+    <div class="section-header">
+      <h2 class="section-title" id="sectionTitle">Semua Aplikasi</h2>
+      <span class="app-count" id="appCount">0 aplikasi</span>
+    </div>
+
+    <div class="app-grid" id="appGrid"></div>
+  </div>
+
+  <!-- POP-UP 1: Deskripsi & Fitur serta Tampilan Aplikasi (Splash + 3 Screenshot) -->
+  <div class="modal-overlay" id="infoModal" onclick="closeModalOnBg(event, 'infoModal')">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal('infoModal')">✕</button>
+      <div class="modal-header">
+        <div class="modal-icon" id="infoIcon">📱</div>
+        <div>
+          <div class="card-badges" style="margin-bottom: 4px;">
+            <span class="badge-item badge-original">✓ Original</span>
+            <span class="badge-item badge-category" id="infoCat">Kategori</span>
+            <span class="badge-item badge-offline">📶 Offline</span>
+          </div>
+          <h3 id="infoTitle" style="font-size: 1.15rem;">Nama Aplikasi</h3>
+          <p id="infoDev" style="font-size: 0.82rem; color: var(--text-sub);">Developer</p>
+        </div>
+      </div>
+
+      <div class="info-desc-box">
+        <h4>📝 Keterangan Singkat Aplikasi</h4>
+        <p id="infoDesc">Deskripsi aplikasi akan tampil di sini.</p>
+      </div>
+
+      <div class="gallery-section">
+        <div class="gallery-title">📱 Tampilan Aplikasi (Splash & 3 Screenshot)</div>
+        <div class="media-grid" id="infoGallery"></div>
+      </div>
+
+      <div class="info-desc-box" style="margin-bottom: 0;">
+        <h4>✨ Fitur Utama Aplikasi</h4>
+        <ul class="feature-list" id="infoFeatures"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP 2: Kelebihan Versi Berbayar & Tombol CTA WhatsApp -->
+  <div class="modal-overlay" id="proModal" onclick="closeModalOnBg(event, 'proModal')">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal('proModal')">✕</button>
+      <div class="modal-header">
+        <div class="modal-icon" id="proIcon">📱</div>
+        <div>
+          <span class="badge-item badge-category" id="proCat" style="margin-bottom: 4px;">Kategori</span>
+          <h3 id="proTitle" style="font-size: 1.15rem;">Nama Aplikasi</h3>
+          <p id="proDescShort" style="font-size: 0.82rem; color: var(--text-sub);">Keterangan singkat</p>
+        </div>
+      </div>
+
+      <div class="pro-highlight-box">
+        <div class="pro-highlight-header">
+          <span class="pro-badge-title">💵 Kelebihan Versi Berbayar</span>
+          <span class="pro-price-tag" id="proPrice">Rp 49.000</span>
+        </div>
+        <ul class="pro-list" id="proFeatures"></ul>
+      </div>
+
+      <a href="#" id="proWaBtn" class="btn-wa-cta" target="_blank">
+        <span>💬 Beli Versi Berbayar via WhatsApp</span>
+      </a>
+    </div>
+  </div>
+  <script>
+    // NOMOR WHATSAPP ADMIN (Ganti dengan nomor WA Anda, awali dengan 62)
+    const ADMIN_WA = "6281234567890";
+
+    // DATA APLIKASI (Silakan ganti URL splash, screenshot, dan link APK Anda)
+    const appsData = [
+      {
+        id: 1,
+        name: "E-Kasir & Stok Toko",
+        developer: "AmandaStudio",
+        category: "Bisnis",
+        categoryIcon: "💼",
+        icon: "🏪",
+        bgColor: "#e6f3ef",
+        rating: "4.9",
+        size: "9.2 MB",
+        version: "2.4.0",
+        isOriginal: true,
+        isOffline: true,
+        freeUrl: "https://example.com",
+        proPrice: "Rp 49.000",
+        shortDescription: "Aplikasi kasir POS praktis berbasis Android untuk toko kelontong, warung, dan UMKM. Bekerja 100% offline tanpa kuota internet dengan dukungan cetak struk Bluetooth.",
+        mainFeatures: [
+          "Scan barcode produk langsung menggunakan kamera HP",
+          "Pencatatan transaksi tunai & hutang pelanggan (kasbon)",
+          "Cetak struk belanja via printer thermal Bluetooth",
+          "Rekap laporan penjualan harian & bulanan otomatis"
+        ],
+        splashImg: "https://placehold.co",
+        screenshots: [
+          "https://placehold.co",
+          "https://placehold.co",
+          "https://placehold.co"
+        ],
+        proFeatures: [
+          "Bebas iklan 100% (tampilan bersih & profesional)",
+          "Input data barang & transaksi tanpa batas (Unlimited)",
+          "Export laporan penjualan & laba rugi ke Excel/PDF",
+          "Bisa ganti nama toko & logo di struk cetak Bluetooth",
+          "Gratis update fitur selamanya & prioritas bantuan WA"
+        ]
+      },
+      {
+        id: 2,
+        name: "Portal Tahfidz & Adzan",
+        developer: "AmandaStudio",
+        category: "Religi",
+        categoryIcon: "🕌",
+        icon: "🕌",
+        bgColor: "#e8f5e9",
+        rating: "4.9",
+        size: "15.4 MB",
+        version: "1.8.0",
+        isOriginal: true,
+        isOffline: true,
+        freeUrl: "https://example.com",
+        proPrice: "Rp 35.000",
+        shortDescription: "Aplikasi pendamping ibadah harian, jadwal sholat & adzan otomatis, serta buku kontrol setoran hafalan santri/siswa secara offline.",
+        mainFeatures: [
+          "Jadwal sholat 5 waktu & alarm adzan otomatis akurat",
+          "Pemutar audio murottal Al-Qur'an offline",
+          "Kartu kontrol setoran hafalan & muraja'ah santri",
+          "Arah kiblat akurat tanpa koneksi internet"
+        ],
+        splashImg: "https://placehold.co",
+        screenshots: [
+          "https://placehold.co",
+          "https://placehold.co",
+          "https://placehold.co"
+        ],
+        proFeatures: [
+          "Audio murottal lengkap 30 Juz bisa diputar 100% offline",
+          "Tanpa gangguan iklan saat sedang membaca atau menyimak",
+          "Rekap kartu setoran hafalan santri tanpa batas jumlah",
+          "Export rapor bulanan santri ke format PDF siap cetak"
+        ]
+      },
+      {
+        id: 3,
+        name: "Bank Soal SMA & UTBK",
+        developer: "Edukasi Nusantara",
+        category: "Pendidikan",
+        categoryIcon: "🎓",
+        icon: "🎓",
+        bgColor: "#e8f0fe",
+        rating: "4.8",
+        size: "12.0 MB",
+        version: "3.1.2",
+        isOriginal: true,
+        isOffline: true,
+        freeUrl: "https://example.com",
+        proPrice: "Rp 29.000",
+        shortDescription: "Kumpulan bank soal latihan ujian sekolah dan simulasi tryout UTBK lengkap dengan timer ujian, skor otomatis, dan kunci pembahasan.",
+        mainFeatures: [
+          "Ribuan soal latihan terupdate sesuai kurikulum terbaru",
+          "Simulasi tryout dengan penghitung waktu mundur",
+          "Kunci jawaban dan pembahasan langkah demi langkah",
+          "Ringkasan rumus penting Matematika, Fisika & Kimia"
+        ],
+        splashImg: "https://placehold.co",
+        screenshots: [
+          "https://placehold.co",
+          "https://placehold.co",
+          "https://placehold.co"
+        ],
+        proFeatures: [
+          "Terbuka semua 50+ paket tryout & pembahasan lengkap",
+          "Dilengkapi rangkuman rumus cepat semua mata pelajaran",
+          "Mode ujian offline penuh tanpa kuota internet",
+          "Bebas iklan pop-up agar fokus belajar maksimal"
+        ]
+      },
+      {
+        id: 4,
+        name: "Super File Converter",
+        developer: "AmandaStudio",
+        category: "Tools",
+        categoryIcon: "🛠️",
+        icon: "🛠️",
+        bgColor: "#fef7e0",
+        rating: "4.8",
+        size: "11.5 MB",
+        version: "1.5.0",
+        isOriginal: true,
+        isOffline: true,
+        freeUrl: "https://example.com",
+        proPrice: "Rp 39.000",
+        shortDescription: "Alat utilitas serbaguna untuk mengelola dokumen di HP: ubah foto ke PDF, gabung PDF, kompres ukuran gambar, hingga membuat QR Code secara offline.",
+        mainFeatures: [
+          "Konversi gambar (JPG/PNG) menjadi dokumen PDF",
+          "Gabung beberapa file PDF menjadi satu dokumen",
+          "Kompres ukuran foto tanpa merusak ketajaman",
+          "Generator & pemindai QR Code cepat"
+        ],
+        splashImg: "https://placehold.co",
+        screenshots: [
+          "https://placehold.co",
+          "https://placehold.co",
+          "https://placehold.co"
+        ],
+        proFeatures: [
+          "Konversi file massal (banyak dokumen/gambar sekaligus)",
+          "Tanpa watermark pada hasil PDF & QR Code",
+          "Mendukung ukuran file besar hingga 100 MB",
+          "Bebas iklan sepenuhnya"
+        ]
+      },
+      {
+        id: 5,
+        name: "Tebak Gambar Nusantara",
+        developer: "MainYuk Studio",
+        category: "Permainan",
+        categoryIcon: "🎮",
+        icon: "🎮",
+        bgColor: "#fce8e6",
+        rating: "4.7",
+        size: "24.5 MB",
+        version: "2.0.1",
+        isOriginal: true,
+        isOffline: true,
+        freeUrl: "https://example.com",
+        proPrice: "Rp 15.000",
+        shortDescription: "Permainan asah otak ringan dan seru untuk menyusun teka-teki gambar serta tebak kata wawasan Nusantara. Cocok dimainkan saat santai tanpa internet.",
+        mainFeatures: [
+          "Ratusan level teka-teki gambar unik & menantang",
+          "Fitur bantuan petunjuk (Hint) saat menemui kesulitan",
+          "Desain visual cerah & ringan untuk semua tipe HP",
+          "Dapat dimainkan 100% offline di mana saja"
+        ],
+        splashImg: "https://placehold.co",
+        screenshots: [
+          "https://placehold.co",
+          "https://placehold.co",
+          "https://placehold.co"
+        ],
+        proFeatures: [
+          "Membuka langsung semua 1.000+ level permainan",
+          "Bantuan petunjuk (Hint) gratis tanpa batas",
+          "Bebas iklan antar level (bermain lancar tanpa jeda)"
+        ]
+      }
+    ];
+    const appGrid = document.getElementById("appGrid");
+    const searchInput = document.getElementById("searchInput");
+    const categoryBtns = document.querySelectorAll(".cat-btn");
+    const sectionTitle = document.getElementById("sectionTitle");
+    const appCount = document.getElementById("appCount");
+
+    let currentCategory = "Semua";
+    let searchQuery = "";
+
+    // Render Kartu Aplikasi
+    function renderApps() {
+      appGrid.innerHTML = "";
+      const filtered = appsData.filter(app => {
+        const matchCat = currentCategory === "Semua" || app.category === currentCategory;
+        const matchSearch =
+          app.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          app.developer.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          app.category.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchSearch;
+      });
+
+      appCount.textContent = `${filtered.length} aplikasi`;
+
+      if (filtered.length === 0) {
+        appGrid.innerHTML = `<p style="color: var(--text-sub); grid-column: 1/-1; padding: 20px 0;">Aplikasi tidak ditemukan.</p>`;
+        return;
+      }
+
+      filtered.forEach(app => {
+        const card = document.createElement("div");
+        card.className = "app-card";
+        card.innerHTML = `
+          <!-- Baris Lencana: Ceklis Original, Logo & Nama Kategori, Offline -->
+          <div class="card-badges">
+            ${app.isOriginal ? `<span class="badge-item badge-original">✓ Original</span>` : ""}
+            <span class="badge-item badge-category">${app.categoryIcon} ${app.category}</span>
+            ${app.isOffline ? `<span class="badge-item badge-offline">📶 Offline</span>` : ""}
+          </div>
+
+          <!-- Info Ikon & Judul -->
+          <div class="card-top">
+            <div class="app-icon" style="background: ${app.bgColor}">${app.icon}</div>
+            <div class="app-info">
+              <div class="app-title">${app.name}</div>
+              <div class="app-dev">${app.developer}</div>
+              <div class="app-meta">
+                <span>${app.rating} ★</span>
+                <span>•</span>
+                <span>${app.size}</span>
+                <span>•</span>
+                <span>v${app.version}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol Deskripsi & Fitur serta Tampilan Aplikasi -->
+          <button type="button" class="btn-preview-info" onclick="openInfoModal(${app.id})">
+            <span>📱 Deskripsi, Fitur & Tampilan Aplikasi</span>
+          </button>
+
+          <!-- Tombol Download Ganda: Gratis (Hitam) & Berbayar (Merah + Icon Uang) -->
+          <div class="card-actions">
+            <a href="${app.freeUrl}" class="btn-free" target="_blank" download>
+              <span class="btn-label">⬇ Gratis</span>
+              <span class="btn-sub">Download APK</span>
+            </a>
+
+            <button type="button" class="btn-pro" onclick="openProModal(${app.id})">
+              <span class="btn-label">💵 Berbayar</span>
+              <span class="btn-sub">${app.proPrice}</span>
+            </button>
+          </div>
+        `;
+        appGrid.appendChild(card);
+      });
+    }
+
+    // Filter Kategori
+    categoryBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        categoryBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCategory = btn.dataset.cat;
+        sectionTitle.textContent = currentCategory === "Semua" ? "Semua Aplikasi" : `Kategori ${currentCategory}`;
+        renderApps();
+      });
+    });
+
+    // Pencarian
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderApps();
+    });
+    // POP-UP 1: Deskripsi, Fitur, Splash & 3 Screenshot
+    function openInfoModal(appId) {
+      const app = appsData.find(a => a.id === appId);
+      if (!app) return;
+
+      document.getElementById("infoIcon").textContent = app.icon;
+      document.getElementById("infoIcon").style.background = app.bgColor;
+      document.getElementById("infoCat").textContent = `${app.categoryIcon} ${app.category}`;
+      document.getElementById("infoTitle").textContent = app.name;
+      document.getElementById("infoDev").textContent = `${app.developer} • v${app.version} (${app.size})`;
+      document.getElementById("infoDesc").textContent = app.shortDescription;
+
+      // Render Splash + 3 Screenshot
+      const galleryEl = document.getElementById("infoGallery");
+      let galleryHTML = `
+        <div class="media-card">
+          <img src="${app.splashImg}" alt="Splash ${app.name}" />
+          <div class="media-caption">Splash Screen</div>
+        </div>
+      `;
+      app.screenshots.slice(0, 3).forEach((src, idx) => {
+        galleryHTML += `
+          <div class="media-card">
+            <img src="${src}" alt="Screenshot ${idx + 1} ${app.name}" />
+            <div class="media-caption">Screenshot ${idx + 1}</div>
+          </div>
+        `;
+      });
+      galleryEl.innerHTML = galleryHTML;
+
+      // Render Daftar Fitur
+      document.getElementById("infoFeatures").innerHTML = app.mainFeatures
+        .map(f => `<li><span>✔️</span><span>${f}</span></li>`)
+        .join("");
+
+      document.getElementById("infoModal").classList.add("active");
+    }
+
+    // POP-UP 2: Kelebihan Versi Berbayar & CTA WhatsApp
+    function openProModal(appId) {
+      const app = appsData.find(a => a.id === appId);
+      if (!app) return;
+
+      document.getElementById("proIcon").textContent = app.icon;
+      document.getElementById("proIcon").style.background = app.bgColor;
+      document.getElementById("proCat").textContent = `${app.categoryIcon} ${app.category} • v${app.version}`;
+      document.getElementById("proTitle").textContent = app.name;
+      document.getElementById("proDescShort").textContent = app.shortDescription;
+      document.getElementById("proPrice").textContent = app.proPrice;
+
+      document.getElementById("proFeatures").innerHTML = app.proFeatures
+        .map(item => `<li><span>✅</span><span>${item}</span></li>`)
+        .join("");
+
+      const waText = encodeURIComponent(
+        `Halo Admin, saya tertarik membeli versi berbayar (Pro) untuk aplikasi:\n\n*Nama Aplikasi:* ${app.name}\n*Harga:* ${app.proPrice}\n\nMohon info cara pembayarannya.`
+      );
+      document.getElementById("proWaBtn").href = `https://wa.me{ADMIN_WA}?text=${waText}`;
+
+      document.getElementById("proModal").classList.add("active");
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove("active");
+    }
+
+    function closeModalOnBg(e, modalId) {
+      if (e.target.id === modalId) closeModal(modalId);
+    }
+
+    // Jalankan pertama kali
+    renderApps();
+  </script>
+</body>
+</html>
 
