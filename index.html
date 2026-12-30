@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AmandaStore - Katalog Aplikasi Android Original & Offline</title>
+    <meta name="description" content="Download aplikasi dan game Android original, ringan, dan 100% offline. Tersedia versi gratis (APK) dan versi Pro untuk kategori Bisnis, Religi, Pendidikan, Tools, dan Permainan." />
+  <meta name="keywords" content="download apk android, aplikasi offline, aplikasi kasir, aplikasi tahfidz, bank soal utbk, apk original" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://apkandroid.web.id" />
+
+  <!-- Open Graph (Tampilan saat dibagikan ke WhatsApp / Media Sosial) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AppStore ID - Katalog Aplikasi Android Original & Offline" />
+  <meta property="og:description" content="Unduh aplikasi Android original & offline versi gratis maupun Pro langsung dari pengembang." />
+  <meta property="og:url" content="https://apkandroid.web.id" />
+
   <style>
     :root {
       --primary: #01875f;
@@ -949,7 +960,7 @@
       const waText = encodeURIComponent(
         `Halo Admin, saya tertarik membeli versi berbayar (Pro) untuk aplikasi:\n\n*Nama Aplikasi:* ${app.name}\n*Harga:* ${app.proPrice}\n\nMohon info cara pembayarannya.`
       );
-      document.getElementById("proWaBtn").href = `https://wa.me{ADMIN_WA}?text=${waText}`;
+      document.getElementById("proWaBtn").href = `https://wa.me/{ADMIN_WA}?text=${waText}`;
 
       document.getElementById("proModal").classList.add("active");
     }
@@ -964,6 +975,80 @@
 
     // Jalankan pertama kali
     renderApps();
+        // GENERATOR SCHEMA MARKUP DINAMIS (SoftwareApplication & ItemList)
+    function injectDynamicSchema() {
+      const oldSchema = document.getElementById("dynamic-app-schema");
+      if (oldSchema) oldSchema.remove();
+
+      // Pemetaan kategori ke standar Schema.org
+      const schemaCategoryMap = {
+        "Permainan": "GameApplication",
+        "Pendidikan": "EducationalApplication",
+        "Religi": "LifestyleApplication",
+        "Tools": "UtilitiesApplication",
+        "Bisnis": "BusinessApplication"
+      };
+
+      const itemList = appsData.map((app, index) => {
+        const numericPrice = app.proPrice.replace(/[^0-9]/g, "") || "0";
+        return {
+          "@type": "ListItem",
+          "position": index + 1,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": app.name,
+            "operatingSystem": "Android",
+            "applicationCategory": schemaCategoryMap[app.category] || "MobileApplication",
+            "softwareVersion": app.version,
+            "fileSize": app.size,
+            "description": app.shortDescription,
+            "author": {
+              "@type": "Organization",
+              "name": app.developer
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": app.rating,
+              "bestRating": "5",
+              "ratingCount": "120"
+            },
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Versi Gratis",
+                "price": "0",
+                "priceCurrency": "IDR",
+                "availability": "https://schema.org"
+              },
+              {
+                "@type": "Offer",
+                "name": "Versi Berbayar (Pro)",
+                "price": numericPrice,
+                "priceCurrency": "IDR",
+                "availability": "https://schema.org"
+              }
+            ]
+          }
+        };
+      });
+
+      const schemaData = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Katalog Aplikasi Android Original & Offline",
+        "itemListElement": itemList
+      };
+
+      const script = document.createElement("script");
+      script.id = "dynamic-app-schema";
+      script.type = "application/ld+json";
+      script.textContent = JSON.stringify(schemaData);
+      document.head.appendChild(script);
+    }
+
+    // Panggil generator schema saat halaman dimuat
+    injectDynamicSchema();
+
   </script>
 </body>
 </html>
