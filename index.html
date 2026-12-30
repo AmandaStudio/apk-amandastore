@@ -834,7 +834,7 @@
         return matchCat && matchSearch;
       });
 
-      appCount.textContent = `${filtered.length} aplikasi`;
+   
 
       if (filtered.length === 0) {
         appGrid.innerHTML = `<p style="color: var(--text-sub); grid-column: 1/-1; padding: 20px 0;">Aplikasi tidak ditemukan.</p>`;
@@ -896,7 +896,7 @@
         categoryBtns.forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         currentCategory = btn.dataset.cat;
-        sectionTitle.textContent = currentCategory === "Semua" ? "Semua Aplikasi" : `Kategori ${currentCategory}`;
+      
         renderApps();
       });
     });
