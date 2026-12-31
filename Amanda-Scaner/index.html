@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Amanda Scanner</title>
+    <style>
+    :root {
+      --bg-app: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --primary: #0f766e;
+      --blue: #1d4ed8;
+      --green: #059669;
+      --orange: #ea580c;
+      --purple: #7c3aed;
+      --pink: #e11d48;
+      --teal: #0d9488;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      padding-bottom: 85px;
+      overflow-x: hidden;
+    }
+    .home-header {
+      padding: 20px 18px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-app);
+    }
+
+    .greeting h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.3px;
+    }
+
+    .greeting p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .avatar-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0d9488, #1d4ed8);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-wrapper {
+      padding: 4px 18px 16px;
+    }
+
+    .search-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+      color: var(--text-main);
+      background: transparent;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      padding: 0 18px;
+    }
+
+    .feature-card {
+      border-radius: 20px;
+      padding: 18px 16px;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 132px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    }
+
+    .feature-card:active {
+      transform: scale(0.97);
+    }
+
+    .card-green { background: linear-gradient(145deg, #059669, #047857); }
+    .card-blue { background: linear-gradient(145deg, #2563eb, #1d4ed8); }
+    .card-orange { background: linear-gradient(145deg, #f97316, #ea580c); }
+    .card-purple { background: linear-gradient(145deg, #8b5cf6, #6d28d9); }
+    .card-pink { background: linear-gradient(145deg, #f43f5e, #e11d48); }
+    .card-teal { background: linear-gradient(145deg, #0d9488, #0f766e); }
+
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .card-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 500;
+      width: fit-content;
+    }
+    .section-header {
+      padding: 20px 18px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .section-header span {
+      font-size: 12px;
+      color: var(--blue);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .recent-list {
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .doc-item {
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+
+    .doc-thumb {
+      width: 48px;
+      height: 58px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #e5e7eb;
+      border: 1px solid #d1d5db;
+      flex-shrink: 0;
+    }
+
+    .doc-info {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .doc-info h4 {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .doc-info p {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .doc-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      border: none;
+      background: #f3f4f6;
+      color: #374151;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 50;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .nav-item.active {
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .view-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg-app);
+      z-index: 100;
+      overflow-y: auto;
+      padding-bottom: 30px;
+    }
+
+    .view-screen.active {
+      display: block;
+    }
+
+    .topbar {
+      background: #0f766e;
+      color: #fff;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar h3 {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .back-btn {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .container {
+      padding: 18px;
+    }
+
+    .preview-stage {
+      background: #1f2937;
+      border-radius: 16px;
+      min-height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 14px;
+      border: 2px dashed #4b5563;
+    }
+
+    .preview-stage canvas, .preview-stage img {
+      max-width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+    }
+
+    .id-guide-overlay {
+      position: absolute;
+      width: 84%;
+      height: 62%;
+      border: 2.5px dashed #38bdf8;
+      border-radius: 12px;
+      pointer-events: none;
+      box-shadow: 0 0 0 999px rgba(0,0,0,0.35);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 8px;
+      color: #38bdf8;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary { background: #0f766e; color: #fff; }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-orange { background: #ea580c; color: #fff; }
+    .btn-outline { background: #fff; color: #111827; border: 1px solid var(--border); }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      padding: 8px 14px;
+      border-radius: 99px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: #0f766e;
+      color: #fff;
+      border-color: #0f766e;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .sig-pad {
+      background: #fff;
+      border: 1.5px solid #9ca3af;
+      border-radius: 12px;
+      width: 100%;
+      height: 160px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .folder-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 85px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HALAMAN UTAMA (HOME - SEPERTI GAMBAR 8) ================= -->
+  <div id="homeScreen">
+    <div class="home-header">
+      <div class="greeting">
+        <h1>Amanda Scanner</h1>
+        <p>Selamat datang, siap memindai 📄</p>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="openScreen('filesScreen')" title="Notifikasi / File">
+          <svg width="20" height="20" fill="none" stroke="#111827" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+        <div class="avatar-badge">AS</div>
+      </div>
+    </div>
+
+    <div class="search-wrapper">
+      <div class="search-box">
+        <svg width="18" height="18" fill="none" stroke="#6b7280" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="homeSearchInput" placeholder="Cari fitur scanner atau dokumen..." onkeyup="filterHome(this.value)" />
+      </div>
+    </div>
+
+    <!-- Grid 6 Kartu Warna-Warni -->
+    <div class="menu-grid" id="featureGrid">
+      <div class="feature-card card-green" data-name="easy scanning kamera dokumen" onclick="openScanner('doc')">
+        <div class="card-icon">
+          <svg width="22" height="22" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Easy Scanning</div>
+          <span class="card-pill">Auto crop & filter</span>
+        </div>
+      </div>
+
+      <div class="feature-card card-blue" data-name="scan your id ktp sim kartu" onclick="openScanner('id')">
+        <div class="card-icon">
+          <svg width="22" height="22" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4M14 14h4"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Scan Your ID</div>
+          <span class="card-pill">KTP, SIM & Kartu</span>
+        </div>
+      </div>
+
+      <div class="feature-card card-orange" data-name="image to text ocr recognize" onclick="openScreen('ocrScreen')">
+        <div class="card-icon">
+          <svg width="22" height="22" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Image To Text</div>
+          <span class="card-pill">OCR Recognize Text</span>
+        </div>
+      </div>
+
+      <div class="feature-card card-purple" data-name="edit documents tanda tangan signature" onclick="openScreen('editScreen')">
+        <div class="card-icon">
+          <svg width="22" height="22" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Edit Documents</div>
+          <span class="card-pill">Tanda tangan & teks</span>
+        </div>
+      </div>
+
+      <div class="feature-card card-pink" data-name="save share hd pdf jpg" onclick="openScreen('exportScreen')">
+        <div class="card-icon">
+          <svg width="22" height="22" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Save & Share HD</div>
+          <span class="card-pill">PDF, JPG & Kirim</span>
+        </div>
+      </div>
+
+      <div class="feature-card card-teal" data-name="organize files folder arsip" onclick="openScreen('filesScreen')">
+        <div class="card-icon">
+          <svg width="22" height="22" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Organize Files</div>
+          <span class="card-pill" id="totalFilesPill">0 dokumen</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dokumen Terbaru -->
+    <div class="section-header">
+      <h2>Dokumen Terbaru</h2>
+      <span onclick="openScreen('filesScreen')">Lihat Semua</span>
+    </div>
+    <div class="recent-list" id="recentDocsList"></div>
+  </div>
+
+  <!-- Bilah Navigasi Bawah -->
+  <nav class="bottom-nav">
+    <div class="nav-item active" onclick="closeAllScreens()">
+      <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span>Home</span>
+    </div>
+    <div class="nav-item" onclick="openScreen('ocrScreen')">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      <span>OCR Text</span>
+    </div>
+    <div class="nav-item" onclick="openScanner('doc')">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      <span>Scan</span>
+    </div>
+    <div class="nav-item" onclick="openScreen('filesScreen')">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Files</span>
+    </div>
+    <div class="nav-item" onclick="openScreen('exportScreen')">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <span>Export</span>
+    </div>
+  </nav>
+
+  <!-- ================= SCREEN 1: EASY SCANNING & SCAN ID ================= -->
+  <div id="scannerScreen" class="view-screen">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="back-btn" onclick="closeAllScreens()">←</button>
+        <h3 id="scannerTitle">Easy Scanning</h3>
+      </div>
+      <button class="back-btn" onclick="rotateScan()" title="Putar 90°">↻</button>
+    </div>
+
+    <div class="container">
+      <div class="preview-stage" id="previewStage">
+        <canvas id="scanCanvas"></canvas>
+        <div id="idOverlay" class="id-guide-overlay" style="display:none;">Posisikan Kartu ID / KTP di dalam bingkai</div>
+        <p id="scanPlaceholder" style="color:#9ca3af;font-size:13px;text-align:center;padding:20px;">Ambil foto dokumen dengan kamera atau pilih dari galeri</p>
+      </div>
+
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handleImageUpload(event)" />
+      <input type="file" id="galleryInput" accept="image/*" style="display:none" onchange="handleImageUpload(event)" />
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="document.getElementById('cameraInput').click()">📷 Kamera</button>
+        <button class="btn btn-blue" onclick="document.getElementById('galleryInput').click()">🖼️ Galeri</button>
+      </div>
+
+      <div class="filter-bar">
+        <button class="chip active" onclick="applyScanFilter('original', this)">Asli</button>
+        <button class="chip" onclick="applyScanFilter('doc', this)">Magic Color</button>
+        <button class="chip" onclick="applyScanFilter('bw', this)">Hitam Putih (B&W)</button>
+        <button class="chip" onclick="applyScanFilter('gray', this)">Grayscale</button>
+      </div>
+
+      <div class="form-group">
+        <label>Nama Dokumen</label>
+        <input type="text" id="scanDocName" class="form-control" placeholder="Contoh: Surat_Kontrak_2026" />
+      </div>
+
+      <div class="form-group">
+        <label>Simpan ke Folder</label>
+        <select id="scanFolderSelect" class="form-control">
+          <option value="Office Docs">Office Docs</option>
+          <option value="ID Cards">ID Cards</option>
+          <option value="Assignment Papers">Assignment Papers</option>
+          <option value="Personal">Personal</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%;" onclick="saveScannedDoc()">💾 Simpan ke Amanda Scanner</button>
+    </div>
+  </div>
+
+  <!-- ================= SCREEN 2: IMAGE TO TEXT (OCR) ================= -->
+  <div id="ocrScreen" class="view-screen">
+    <div class="topbar" style="background:#ea580c;">
+      <div class="topbar-left">
+        <button class="back-btn" onclick="closeAllScreens()">←</button>
+        <h3>Recognize Text (OCR)</h3>
+      </div>
+    </div>
+    <div class="container">
+      <input type="file" id="ocrInput" accept="image/*" style="display:none" onchange="runOCR(event)" />
+      <div class="btn-row">
+        <button class="btn btn-orange" onclick="document.getElementById('ocrInput').click()">📄 Pilih Gambar</button>
+        <button class="btn btn-outline" onclick="useLastScanForOCR()">🔄 Dari Scan Terakhir</button>
+      </div>
+      <div id="ocrStatus" style="font-size:13px;color:#374151;margin-bottom:10px;font-weight:600;"></div>
+      <div class="form-group">
+        <label>Hasil Ekstraksi Teks (Dapat Diedit)</label>
+        <textarea id="ocrResultText" rows="11" class="form-control" placeholder="Teks hasil pemindaian gambar akan muncul di sini..."></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="copyOCRText()">📋 Salin Teks</button>
+        <button class="btn btn-blue" onclick="saveOCRAsDoc()">💾 Simpan Teks</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SCREEN 3: EDIT DOCUMENTS & TANDA TANGAN ================= -->
+  <div id="editScreen" class="view-screen">
+    <div class="topbar" style="background:#6d28d9;">
+      <div class="topbar-left">
+        <button class="back-btn" onclick="closeAllScreens()">←</button>
+        <h3>Edit & Tanda Tangan</h3>
+      </div>
+    </div>
+    <div class="container">
+      <div class="form-group">
+        <label>Pilih Dokumen untuk Ditandatangani</label>
+        <select id="editDocSelect" class="form-control" onchange="loadDocToEdit()"></select>
+      </div>
+      <div class="preview-stage" style="min-height:240px;">
+        <canvas id="editCanvas"></canvas>
+      </div>
+      <div class="form-group">
+        <label>Buat Tanda Tangan di Kotak Bawah:</label>
+        <canvas id="sigCanvas" class="sig-pad"></canvas>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="clearSignature()">🗑️ Hapus TTD</button>
+        <button class="btn btn-blue" onclick="stampSignatureToDoc()">✍️ Tempel TTD ke Dokumen</button>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="saveEditedDoc()">💾 Simpan Perubahan</button>
+    </div>
+  </div>
+
+  <!-- ================= SCREEN 4: SAVE & SHARE HD ================= -->
+  <div id="exportScreen" class="view-screen">
+    <div class="topbar" style="background:#e11d48;">
+      <div class="topbar-left">
+        <button class="back-btn" onclick="closeAllScreens()">←</button>
+        <h3>Save & Share HD</h3>
+      </div>
+    </div>
+    <div class="container">
+      <div class="form-group">
+        <label>Pilih Dokumen</label>
+        <select id="exportDocSelect" class="form-control"></select>
+      </div>
+      <div class="form-group">
+        <label>Kualitas Ekspor</label>
+        <select id="exportQuality" class="form-control">
+          <option value="1.0">HD (High Quality - 100%)</option>
+          <option value="0.75">Regular (75%)</option>
+          <option value="0.5">Medium (50%)</option>
+          <option value="0.3">Small (30%)</option>
+        </select>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="exportAsPDF()">📕 Unduh PDF</button>
+        <button class="btn btn-blue" onclick="exportAsJPG()">🖼️ Unduh JPG</button>
+      </div>
+      <button class="btn btn-orange" style="width:100%;" onclick="shareDocument()">📤 Bagikan (WhatsApp / Lainnya)</button>
+    </div>
+  </div>
+
+  <!-- ================= SCREEN 5: ORGANIZE FILES ================= -->
+  <div id="filesScreen" class="view-screen">
+    <div class="topbar" style="background:#0d9488;">
+      <div class="topbar-left">
+        <button class="back-btn" onclick="closeAllScreens()">←</button>
+        <h3>Organize Files</h3>
+      </div>
+    </div>
+    <div class="container">
+      <div class="folder-tabs" id="folderTabs">
+        <button class="chip active" onclick="filterFolder('ALL', this)">Semua</button>
+        <button class="chip" onclick="filterFolder('Office Docs', this)">📁 Office Docs</button>
+        <button class="chip" onclick="filterFolder('ID Cards', this)">🪪 ID Cards</button>
+        <button class="chip" onclick="filterFolder('Assignment Papers', this)">📄 Assignment Papers</button>
+        <button class="chip" onclick="filterFolder('Personal', this)">🔒 Personal</button>
+      </div>
+      <div class="recent-list" id="allFilesList" style="padding:0;"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ================= STATE & STORAGE =================
+    let documents = JSON.parse(localStorage.getItem('amanda_scanner_docs') || '[]');
+    let currentScanImg = null;
+    let currentRotation = 0;
+    let currentFilter = 'original';
+    let currentScanMode = 'doc';
+    let activeFolderFilter = 'ALL';
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function saveStorage() {
+      localStorage.setItem('amanda_scanner_docs', JSON.stringify(documents));
+      renderHomeDocs();
+    }
+
+    // ================= NAVIGATION =================
+    function closeAllScreens() {
+      document.querySelectorAll('.view-screen').forEach(el => el.classList.remove('active'));
+      renderHomeDocs();
+    }
+
+    function openScreen(id) {
+      closeAllScreens();
+      document.getElementById(id).classList.add('active');
+      if (id === 'filesScreen') renderAllFiles();
+      if (id === 'editScreen') populateDocSelect('editDocSelect', loadDocToEdit);
+      if (id === 'exportScreen') populateDocSelect('exportDocSelect');
+    }
+
+    function openScanner(mode) {
+      currentScanMode = mode;
+      openScreen('scannerScreen');
+      document.getElementById('scannerTitle').textContent = mode === 'id' ? 'Scan Your ID' : 'Easy Scanning';
+      document.getElementById('idOverlay').style.display = mode === 'id' ? 'flex' : 'none';
+      document.getElementById('scanFolderSelect').value = mode === 'id' ? 'ID Cards' : 'Office Docs';
+      const now = new Date();
+      document.getElementById('scanDocName').value = (mode === 'id' ? 'ID_' : 'Scan_') + now.getTime().toString().slice(-6);
+    }
+
+    // ================= HOME RENDER & SEARCH =================
+    function filterHome(keyword) {
+      const q = keyword.toLowerCase();
+      document.querySelectorAll('#featureGrid .feature-card').forEach(card => {
+        const name = card.getAttribute('data-name');
+        card.style.display = name.includes(q) ? 'flex' : 'none';
+      });
+    }
+
+    function renderHomeDocs() {
+      document.getElementById('totalFilesPill').textContent = `${documents.length} dokumen`;
+      const list = document.getElementById('recentDocsList');
+      if (documents.length === 0) {
+        list.innerHTML = `<div style="text-align:center;padding:24px;color:#6b7280;font-size:13px;background:#fff;border-radius:14px;border:1px solid #e5e7eb;">Belum ada dokumen dipindai. Tekan <b>Easy Scanning</b> untuk mulai!</div>`;
+        return;
+      }
+      list.innerHTML = documents.slice(0, 4).map(doc => createDocCardHTML(doc)).join('');
+    }
+
+    function createDocCardHTML(doc) {
+      return `
+        <div class="doc-item">
+          <img src="${doc.dataUrl}" class="doc-thumb" alt="thumb" />
+          <div class="doc-info">
+            <h4>${doc.name}</h4>
+            <p>${doc.folder} • ${doc.date}</p>
+          </div>
+          <div class="doc-actions">
+            <button class="mini-btn" onclick="quickExport('${doc.id}')" title="Export/Share">📤</button>
+            <button class="mini-btn" onclick="deleteDoc('${doc.id}')" title="Hapus">🗑️</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function deleteDoc(id) {
+      documents = documents.filter(d => d.id !== id);
+      saveStorage();
+      renderAllFiles();
+      showToast('Dokumen dihapus');
+    }
+
+    // ================= SCANNER ENGINE =================
+    function handleImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const img = new Image();
+        img.onload = function() {
+          currentScanImg = img;
+          currentRotation = 0;
+          document.getElementById('scanPlaceholder').style.display = 'none';
+          drawScanCanvas();
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function rotateScan() {
+      if (!currentScanImg) return;
+      currentRotation = (currentRotation + 90) % 360;
+      drawScanCanvas();
+    }
+
+    function applyScanFilter(type, btn) {
+      currentFilter = type;
+      document.querySelectorAll('.filter-bar .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      if (currentScanImg) drawScanCanvas();
+    }
+
+    function drawScanCanvas() {
+      const canvas = document.getElementById('scanCanvas');
+      const ctx = canvas.getContext('2d');
+      const isRotated = currentRotation === 90 || currentRotation === 270;
+
+      const maxDim = 1200;
+      let w = currentScanImg.width;
+      let h = currentScanImg.height;
+      if (w > maxDim || h > maxDim) {
+        const ratio = Math.min(maxDim / w, maxDim / h);
+        w = Math.round(w * ratio);
+        h = Math.round(h * ratio);
+      }
+
+      canvas.width = isRotated ? h : w;
+      canvas.height = isRotated ? w : h;
+
+      ctx.save();
+      ctx.translate(canvas.width / 2, canvas.height / 2);
+      ctx.rotate((currentRotation * Math.PI) / 180);
+
+      if (currentFilter === 'doc') {
+        ctx.filter = 'contrast(145%) brightness(112%) saturate(120%)';
+      } else if (currentFilter === 'bw') {
+        ctx.filter = 'grayscale(100%) contrast(210%) brightness(115%)';
+      } else if (currentFilter === 'gray') {
+        ctx.filter = 'grayscale(100%) contrast(115%)';
+      } else {
+        ctx.filter = 'none';
+      }
+
+      ctx.drawImage(currentScanImg, -w / 2, -h / 2, w, h);
+      ctx.restore();
+    }
+
+    function saveScannedDoc() {
+      if (!currentScanImg) {
+        showToast('Ambil atau pilih foto terlebih dahulu!');
+        return;
+      }
+      const canvas = document.getElementById('scanCanvas');
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+      const name = document.getElementById('scanDocName').value.trim() || 'Dokumen_Baru';
+      const folder = document.getElementById('scanFolderSelect').value;
+
+      documents.unshift({
+        id: 'doc_' + Date.now(),
+        name,
+        folder,
+        date: new Date().toLocaleDateString('id-ID'),
+        dataUrl
+      });
+
+      saveStorage();
+      showToast('Dokumen berhasil disimpan!');
+      closeAllScreens();
+    }
+
+// Pemuat library otomatis hanya saat menu OCR atau Export PDF diklik
+function loadScriptOnce(url) {
+  return new Promise((resolve, reject) => {
+    if (document.querySelector(`script[src="${url}"]`)) return resolve();
+    const s = document.createElement('script');
+    s.src = url;
+    s.onload = resolve;
+    s.onerror = reject;
+    document.body.appendChild(s);
+  });
+}
+
+
+    // ================= OCR (IMAGE TO TEXT) =================
+
+  async function processOCRSource(source) {
+  const status = document.getElementById('ocrStatus');
+  const output = document.getElementById('ocrResultText');
+  status.textContent = '⏳ Menyiapkan mesin OCR...';
+  output.value = '';
+  try {
+    await loadScriptOnce('https://jsdelivr.net');
+    status.textContent = '⏳ Membaca teks dari gambar...';
+    const res = await Tesseract.recognize(source, 'eng+ind');
+    output.value = res.data.text.trim();
+    status.textContent = '✅ Teks berhasil dikenali!';
+  } catch (err) {
+    status.textContent = '❌ Gagal memuat OCR. Periksa koneksi internet Anda.';
+  }
+}
+
+    function useLastScanForOCR() {
+      if (documents.length === 0) {
+        showToast('Belum ada dokumen tersimpan');
+        return;
+      }
+      processOCRSource(documents[0].dataUrl);
+    }
+
+    async function processOCRSource(source) {
+      const status = document.getElementById('ocrStatus');
+      const output = document.getElementById('ocrResultText');
+      status.textContent = '⏳ Memproses pengenalan teks (OCR)...';
+      output.value = '';
+      try {
+        const res = await Tesseract.recognize(source, 'eng+ind');
+        output.value = res.data.text.trim();
+        status.textContent = '✅ Teks berhasil dikenali!';
+      } catch (err) {
+        status.textContent = '❌ Gagal membaca teks. Pastikan koneksi internet aktif saat pertama memuat OCR.';
+      }
+    }
+
+    function copyOCRText() {
+      const text = document.getElementById('ocrResultText').value;
+      if (!text) return;
+      navigator.clipboard.writeText(text);
+      showToast('Teks disalin ke clipboard');
+    }
+
+    function saveOCRAsDoc() {
+      const text = document.getElementById('ocrResultText').value.trim();
+      if (!text) {
+        showToast('Teks masih kosong');
+        return;
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = 800;
+      canvas.height = 1000;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 800, 1000);
+      ctx.fillStyle = '#111827';
+      ctx.font = '20px sans-serif';
+      const lines = text.split('\n');
+      lines.forEach((line, idx) => {
+        if (idx < 35) ctx.fillText(line.slice(0, 65), 40, 60 + idx * 26);
+      });
+
+      documents.unshift({
+        id: 'ocr_' + Date.now(),
+        name: 'OCR_Text_' + Date.now().toString().slice(-4),
+        folder: 'Office Docs',
+        date: new Date().toLocaleDateString('id-ID'),
+        dataUrl: canvas.toDataURL('image/jpeg', 0.85)
+      });
+      saveStorage();
+      showToast('Hasil OCR disimpan ke dokumen');
+    }
+
+    // ================= EDIT DOCUMENTS & TANDA TANGAN =================
+    const sigCanvas = document.getElementById('sigCanvas');
+    const sigCtx = sigCanvas.getContext('2d');
+    let drawingSig = false;
+
+    function initSigPad() {
+      sigCanvas.width = sigCanvas.offsetWidth || 320;
+      sigCanvas.height = 160;
+      sigCtx.lineWidth = 3;
+      sigCtx.lineCap = 'round';
+      sigCtx.strokeStyle = '#1d4ed8';
+    }
+
+    sigCanvas.addEventListener('pointerdown', (e) => {
+      drawingSig = true;
+      sigCtx.beginPath();
+      sigCtx.moveTo(e.offsetX, e.offsetY);
+    });
+    sigCanvas.addEventListener('pointermove', (e) => {
+      if (!drawingSig) return;
+      sigCtx.lineTo(e.offsetX, e.offsetY);
+      sigCtx.stroke();
+    });
+    sigCanvas.addEventListener('pointerup', () => drawingSig = false);
+
+    function clearSignature() {
+      sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+    }
+
+    function populateDocSelect(selectId, callback) {
+      const sel = document.getElementById(selectId);
+      if (documents.length === 0) {
+        sel.innerHTML = '<option value="">-- Belum ada dokumen --</option>';
+        return;
+      }
+      sel.innerHTML = documents.map(d => `<option value="${d.id}">${d.name} (${d.folder})</option>`).join('');
+      if (callback) callback();
+    }
+
+    function loadDocToEdit() {
+      initSigPad();
+      const id = document.getElementById('editDocSelect').value;
+      const doc = documents.find(d => d.id === id);
+      if (!doc) return;
+      const canvas = document.getElementById('editCanvas');
+      const ctx = canvas.getContext('2d');
+      const img = new Image();
+      img.onload = function() {
+        canvas.width = img.width;
+        canvas.height = img.height;
+        ctx.drawImage(img, 0, 0);
+      };
+      img.src = doc.dataUrl;
+    }
+
+    function stampSignatureToDoc() {
+      const canvas = document.getElementById('editCanvas');
+      if (!canvas.width) return;
+      const ctx = canvas.getContext('2d');
+      const sigW = canvas.width * 0.35;
+      const sigH = sigW * (sigCanvas.height / sigCanvas.width);
+      ctx.drawImage(sigCanvas, canvas.width - sigW - 30, canvas.height - sigH - 30, sigW, sigH);
+      showToast('Tanda tangan ditempel di pojok kanan bawah');
+    }
+
+    function saveEditedDoc() {
+      const id = document.getElementById('editDocSelect').value;
+      const doc = documents.find(d => d.id === id);
+      if (!doc) return;
+      const canvas = document.getElementById('editCanvas');
+      doc.dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+      saveStorage();
+      showToast('Perubahan dokumen disimpan');
+      closeAllScreens();
+    }
+
+    // ================= EXPORT PDF / JPG & SHARE =================
+    function quickExport(id) {
+      openScreen('exportScreen');
+      document.getElementById('exportDocSelect').value = id;
+    }
+
+    function getCompressedDataUrl(doc, callback) {
+      const quality = parseFloat(document.getElementById('exportQuality').value || '1.0');
+      const img = new Image();
+      img.onload = function() {
+        const c = document.createElement('canvas');
+        c.width = img.width;
+        c.height = img.height;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        callback(c.toDataURL('image/jpeg', quality), img.width, img.height);
+      };
+      img.src = doc.dataUrl;
+    }
+
+    function exportAsJPG() {
+      const id = document.getElementById('exportDocSelect').value;
+      const doc = documents.find(d => d.id === id);
+      if (!doc) return showToast('Pilih dokumen dulu');
+      getCompressedDataUrl(doc, (compressedUrl) => {
+        const a = document.createElement('a');
+        a.href = compressedUrl;
+        a.download = `${doc.name}.jpg`;
+        a.click();
+        showToast('Mengunduh JPG...');
+      });
+    }
+
+    async function exportAsPDF() {
+  const id = document.getElementById('exportDocSelect').value;
+  const doc = documents.find(d => d.id === id);
+  if (!doc) return showToast('Pilih dokumen dulu');
+
+  showToast('Menyiapkan pembuat PDF...');
+  try {
+    await loadScriptOnce('https://cloudflare.com');
+    getCompressedDataUrl(doc, (compressedUrl, w, h) => {
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF();
+      const pdfW = pdf.internal.pageSize.getWidth();
+      const pdfH = (h * pdfW) / w;
+      pdf.addImage(compressedUrl, 'JPEG', 0, 10, pdfW, pdfH);
+      pdf.save(`${doc.name}.pdf`);
+      showToast('PDF berhasil dibuat!');
+    });
+  } catch (e) {
+    showToast('Gagal memuat modul PDF. Cek koneksi internet.');
+  }
+}
+
+    async function shareDocument() {
+      const id = document.getElementById('exportDocSelect').value;
+      const doc = documents.find(d => d.id === id);
+      if (!doc) return showToast('Pilih dokumen dulu');
+
+      getCompressedDataUrl(doc, async (compressedUrl) => {
+        try {
+          const res = await fetch(compressedUrl);
+          const blob = await res.blob();
+          const file = new File([blob], `${doc.name}.jpg`, { type: 'image/jpeg' });
+
+          if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: doc.name,
+              text: 'Dikirim melalui Amanda Scanner',
+              files: [file]
+            });
+          } else {
+            exportAsJPG();
+          }
+        } catch (e) {
+          showToast('Membatalkan berbagi');
+        }
+      });
+    }
+
+    // ================= ORGANIZE FILES =================
+    function filterFolder(folder, btn) {
+      activeFolderFilter = folder;
+      document.querySelectorAll('#folderTabs .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderAllFiles();
+    }
+
+    function renderAllFiles() {
+      const list = document.getElementById('allFilesList');
+      const filtered = activeFolderFilter === 'ALL'
+        ? documents
+        : documents.filter(d => d.folder === activeFolderFilter);
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<p style="text-align:center;color:#6b7280;padding:24px;font-size:13px;">Folder ini masih kosong.</p>`;
+        return;
+      }
+      list.innerHTML = filtered.map(doc => createDocCardHTML(doc)).join('');
+    }
+
+    // Inisialisasi saat aplikasi dibuka
+    renderHomeDocs();
+  </script>
+</body>
+</html>
