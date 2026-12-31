@@ -1,0 +1,9 @@
+{
+  "appId": "id.web.amandastore.scanner",
+  "appName": "Amanda Scanner",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}
