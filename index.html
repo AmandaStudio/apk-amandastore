@@ -1095,7 +1095,8 @@
     injectDynamicSchema();
 
   </script>
- <!-- Tampilan Khusus Single App Download (Otomatis muncul jika ada ?app=...) -->
+
+<!-- Tampilan Khusus Single App Download (Otomatis muncul jika ada ?app=...) -->
 <div id="singleAppPage" style="display: none; max-width: 540px; margin: 24px auto; padding: 22px; background: #ffffff; border-radius: 18px; box-shadow: 0 12px 30px rgba(0,0,0,0.08); font-family: system-ui, -apple-system, sans-serif; color: #0f172a;">
   <!-- Header Info Aplikasi -->
   <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
@@ -1122,6 +1123,9 @@
     <a id="saProBtn" href="#" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 8px; background: #dc2626; color: #ffffff; text-decoration: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 15px;">
       💵 Beli Versi Pro via WhatsApp (<span id="saPrice"></span>)
     </a>
+    <button id="saCopyBtn" type="button" style="display: flex; align-items: center; justify-content: center; gap: 8px; background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; padding: 12px; border-radius: 12px; font-weight: 600; font-size: 14px; cursor: pointer;">
+      🔗 Salin Link Download
+    </button>
   </div>
 
   <!-- Galeri Splash & Screenshot -->
@@ -1148,12 +1152,37 @@
 </div>
 
 <script>
+  // Fungsi helper untuk menyalin link aplikasi (bisa dipanggil dari mana saja)
+  function copyAppDownloadLink(appSlugOrId, btnElement) {
+    const baseUrl = window.location.origin + window.location.pathname;
+    const shareUrl = `${baseUrl}?app=${encodeURIComponent(appSlugOrId)}`;
+
+    navigator.clipboard.writeText(shareUrl).then(() => {
+      if (btnElement) {
+        const originalText = btnElement.innerHTML;
+        btnElement.innerHTML = "✅ Link Berhasil Disalin!";
+        btnElement.style.background = "#dcfce7";
+        btnElement.style.color = "#166534";
+        btnElement.style.borderColor = "#86efac";
+        setTimeout(() => {
+          btnElement.innerHTML = originalText;
+          btnElement.style.background = "#f1f5f9";
+          btnElement.style.color = "#0f172a";
+          btnElement.style.borderColor = "#cbd5e1";
+        }, 2000);
+      } else {
+        alert("Link download berhasil disalin:\n" + shareUrl);
+      }
+    }).catch(() => {
+      prompt("Salin link download berikut:", shareUrl);
+    });
+  }
+
   (function activateSingleDownloadMode() {
     const params = new URLSearchParams(window.location.search);
     const targetParam = params.get("app");
     if (!targetParam) return;
 
-    // Ganti 'apps' jika nama variabel array aplikasi di index.html Anda berbeda
     const appList = typeof apps !== "undefined" ? apps : [];
     const app = appList.find(item =>
       String(item.id) === targetParam ||
@@ -1185,7 +1214,12 @@
     document.getElementById("saSize").textContent = app.size;
     document.getElementById("saFreeBtn").href = app.freeUrl;
 
-    // Cek apakah aplikasi memiliki versi Pro (proPrice terisi)
+    // Aktifkan tombol Salin Link Download
+    const copyBtn = document.getElementById("saCopyBtn");
+    const identifier = app.slug ? app.slug : app.id;
+    copyBtn.addEventListener("click", () => copyAppDownloadLink(identifier, copyBtn));
+
+    // Cek versi Pro
     const hasPro = app.proPrice && String(app.proPrice).trim() !== "";
     const proBtn = document.getElementById("saProBtn");
     const proBox = document.getElementById("saProBox");
@@ -1209,7 +1243,6 @@
         proBox.style.display = "none";
       }
     } else {
-      // Sembunyikan tombol Beli Pro dan kotak Kelebihan Pro jika hanya tersedia versi gratis
       proBtn.style.display = "none";
       proBox.style.display = "none";
     }
@@ -1233,10 +1266,10 @@
       mainList.appendChild(li);
     });
 
-    // Tampilkan halaman khusus unduhan
     document.getElementById("singleAppPage").style.display = "block";
   })();
 </script>
+
 
 </body>
 </html>
