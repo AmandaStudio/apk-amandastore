@@ -1127,7 +1127,7 @@
 </div>
 
 <script>
-  window.addEventListener("DOMContentLoaded", function () {
+  (function () {
     if (!document.documentElement.classList.contains("is-single-app")) return;
 
     const params = new URLSearchParams(window.location.search);
@@ -1136,64 +1136,89 @@
     const normalize = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
     const targetNorm = normalize(targetRaw);
 
-    // Cari judul (h3 / h2 / judul kartu) di halaman yang cocok dengan URL
-    const headings = Array.from(document.querySelectorAll("h1, h2, h3, h4"));
-    const matchedHeading = headings.find(h => normalize(h.textContent) === targetNorm);
+    let isRendered = false;
 
-    if (matchedHeading) {
-      // Ambil elemen kotak kartu induk dari judul aplikasi tersebut
-      let cardEl = matchedHeading.parentElement;
-      while (cardEl && cardEl.parentElement && cardEl.parentElement.children.length < 2) {
+    function tryRenderSingleCard() {
+      if (isRendered) return true;
+
+      // Cari elemen judul di dalam katalog yang cocok dengan nama aplikasi di URL
+      const candidates = Array.from(document.querySelectorAll("h1, h2, h3, h4, .app-title, [class*='title']"));
+      const matched = candidates.find(el => {
+        if (el.closest("#singleAppPage")) return false;
+        return normalize(el.textContent) === targetNorm;
+      });
+
+      if (!matched) return false;
+
+      // Naik ke elemen pembungkus kartu aplikasi (yang punya tombol Download/Gratis)
+      let cardEl = matched.parentElement;
+      while (cardEl && cardEl !== document.body) {
+        if (cardEl.querySelector("a, button") && cardEl.parentElement && cardEl.parentElement.children.length >= 2) {
+          break;
+        }
         cardEl = cardEl.parentElement;
       }
 
-      if (cardEl) {
-        const clonedCard = cardEl.cloneNode(true);
-        clonedCard.style.width = "100%";
-        clonedCard.style.maxWidth = "100%";
-        clonedCard.style.margin = "0";
-        clonedCard.style.boxShadow = "none";
-        clonedCard.style.border = "none";
-        clonedCard.style.padding = "0";
+      if (!cardEl || cardEl === document.body) return false;
 
-        // Hubungkan ulang klik tombol "Deskripsi, Fitur & Tampilan Aplikasi" ke tombol aslinya
-        const origBtns = cardEl.querySelectorAll("button, a");
-        const cloneBtns = clonedCard.querySelectorAll("button, a");
-        cloneBtns.forEach((btn, idx) => {
-          if (btn.tagName === "BUTTON") {
-            btn.addEventListener("click", () => {
-              if (origBtns[idx]) origBtns[idx].click();
-            });
-          }
-        });
+      isRendered = true;
+      const clonedCard = cardEl.cloneNode(true);
+      clonedCard.style.cssText = "width: 100% !important; max-width: 100% !important; margin: 0 !important; box-shadow: none !important; border: none !important; padding: 0 !important;";
 
-        document.title = `Download ${matchedHeading.textContent.trim()} - AmandaStore`;
-        document.getElementById("saCardSlot").appendChild(clonedCard);
-        document.getElementById("singleAppPage").style.display = "block";
-
-        // Tombol Salin Link
-        const copyBtn = document.getElementById("saCopyBtn");
-        copyBtn.addEventListener("click", () => {
-          const shareUrl = window.location.href;
-          navigator.clipboard.writeText(shareUrl).then(() => {
-            copyBtn.innerHTML = "✅ Link Berhasil Disalin!";
-            copyBtn.style.background = "#dcfce7";
-            copyBtn.style.color = "#166534";
-            setTimeout(() => {
-              copyBtn.innerHTML = "🔗 Salin Link Download Aplikasi Ini";
-              copyBtn.style.background = "#f8fafc";
-              copyBtn.style.color = "#334155";
-            }, 2000);
+      // Hubungkan klik tombol pada kartu kloningan ke tombol asli agar fungsi modal tetap jalan
+      const origActions = cardEl.querySelectorAll("button, a");
+      const cloneActions = clonedCard.querySelectorAll("button, a");
+      cloneActions.forEach((btn, i) => {
+        if (btn.tagName === "BUTTON") {
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            if (origActions[i]) origActions[i].click();
           });
+        }
+      });
+
+      document.title = `Download ${matched.textContent.trim()} - AmandaStore`;
+      document.getElementById("saCardSlot").appendChild(clonedCard);
+      document.getElementById("singleAppPage").style.display = "block";
+
+      // Tombol Salin Link
+      const copyBtn = document.getElementById("saCopyBtn");
+      copyBtn.addEventListener("click", () => {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          copyBtn.innerHTML = "✅ Link Berhasil Disalin!";
+          copyBtn.style.background = "#dcfce7";
+          copyBtn.style.color = "#166534";
+          setTimeout(() => {
+            copyBtn.innerHTML = "🔗 Salin Link Download Aplikasi Ini";
+            copyBtn.style.background = "#f8fafc";
+            copyBtn.style.color = "#334155";
+          }, 2000);
         });
-        return;
-      }
+      });
+
+      return true;
     }
 
-    // Jika nama aplikasi di URL tidak ditemukan, kembalikan tampilan normal
-    document.documentElement.classList.remove("is-single-app");
-  });
+    // Pantau perubahan DOM jika kartu dirender terlambat oleh JS
+    const observer = new MutationObserver(() => {
+      if (tryRenderSingleCard()) observer.disconnect();
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (tryRenderSingleCard()) observer.disconnect();
+    });
+
+    // Batas tunggu 3 detik: jika nama aplikasi memang tidak ada, kembalikan katalog normal
+    setTimeout(() => {
+      if (!isRendered) {
+        observer.disconnect();
+        document.documentElement.classList.remove("is-single-app");
+      }
+    }, 3000);
+  })();
 </script>
+
 
 
 
