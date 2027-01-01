@@ -1096,130 +1096,145 @@
 
   </script>
 
-<!-- Tampilan Khusus Single App Download (Otomatis muncul jika ada ?app=...) -->
-<div id="singleAppPage" style="display: none; max-width: 540px; margin: 24px auto; padding: 22px; background: #ffffff; border-radius: 18px; box-shadow: 0 12px 30px rgba(0,0,0,0.08); font-family: system-ui, -apple-system, sans-serif; color: #0f172a;">
-  <!-- Header Info Aplikasi -->
-  <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
-    <div id="saIconBox" style="width: 72px; height: 72px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 36px; flex-shrink: 0;"></div>
+<!-- Tampilan Khusus Single App Download -->
+<div id="singleAppPage" style="display: none; max-width: 480px; margin: 32px auto; padding: 24px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); font-family: system-ui, -apple-system, sans-serif; color: #0f172a;">
+  
+  <!-- Badge Status -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;">
+    <span id="saOriginalBadge" style="display: none; font-size: 12px; font-weight: 600; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; padding: 3px 10px; border-radius: 6px;">✓ Original</span>
+    <span id="saCategory" style="font-size: 12px; font-weight: 600; background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; padding: 3px 10px; border-radius: 6px;"></span>
+    <span id="saOfflineBadge" style="display: none; font-size: 12px; font-weight: 600; background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; padding: 3px 10px; border-radius: 6px;">📶 Offline</span>
+  </div>
+
+  <!-- Header Ikon & Judul -->
+  <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 18px;">
+    <div id="saIconBox" style="width: 68px; height: 68px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 34px; flex-shrink: 0;"></div>
     <div>
-      <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;">
-        <span id="saCategory" style="font-size: 12px; font-weight: 600; background: #f1f5f9; color: #334155; padding: 2px 10px; border-radius: 99px;"></span>
-        <span id="saOriginalBadge" style="display: none; font-size: 12px; font-weight: 600; background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 99px;">✓ Original</span>
-        <span id="saOfflineBadge" style="display: none; font-size: 12px; font-weight: 600; background: #e0f2fe; color: #075985; padding: 2px 8px; border-radius: 99px;">📶 Offline</span>
-      </div>
-      <h1 id="saName" style="font-size: 20px; font-weight: 700; margin: 0 0 2px;"></h1>
-      <p id="saMeta" style="font-size: 13px; color: #64748b; margin: 0;"></p>
+      <h1 id="saName" style="font-size: 20px; font-weight: 700; margin: 0 0 4px; color: #0f172a;"></h1>
+      <p id="saDev" style="font-size: 13px; color: #64748b; margin: 0 0 4px;"></p>
+      <p id="saMeta" style="font-size: 13px; color: #475569; margin: 0; font-weight: 500;"></p>
     </div>
   </div>
 
-  <!-- Deskripsi -->
-  <p id="saDesc" style="font-size: 14px; line-height: 1.6; color: #334155; margin-bottom: 18px;"></p>
+  <!-- Tombol Aksi Utama (Gaya AmandaStore) -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;" id="saActionGrid">
+    <a id="saFreeBtn" href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0f172a; color: #ffffff; text-decoration: none; padding: 12px 10px; border-radius: 10px; text-align: center;">
+      <span style="font-weight: 700; font-size: 14px;">⬇ Gratis</span>
+      <span style="font-size: 12px; opacity: 0.9;">Download APK (<span id="saSize"></span>)</span>
+    </a>
+    <a id="saProBtn" href="#" target="_blank" style="display: flex; flex-direction: column; align-items: center; justify-content: center; background: #dc2626; color: #ffffff; text-decoration: none; padding: 12px 10px; border-radius: 10px; text-align: center;">
+      <span style="font-weight: 700; font-size: 14px;">💵 Berbayar</span>
+      <span id="saPrice" style="font-size: 12px; opacity: 0.95;"></span>
+    </a>
+  </div>
 
-  <!-- Tombol Aksi Utama -->
-  <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px;">
-    <a id="saFreeBtn" href="#" style="display: flex; align-items: center; justify-content: center; gap: 8px; background: #0f172a; color: #ffffff; text-decoration: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 15px;">
-      ⬇ Download APK Gratis (<span id="saSize"></span>)
-    </a>
-    <a id="saProBtn" href="#" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 8px; background: #dc2626; color: #ffffff; text-decoration: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 15px;">
-      💵 Beli Versi Pro via WhatsApp (<span id="saPrice"></span>)
-    </a>
-    <button id="saCopyBtn" type="button" style="display: flex; align-items: center; justify-content: center; gap: 8px; background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; padding: 12px; border-radius: 12px; font-weight: 600; font-size: 14px; cursor: pointer;">
-      🔗 Salin Link Download
-    </button>
+  <!-- Tombol Salin Link -->
+  <button id="saCopyBtn" type="button" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; padding: 10px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer; margin-bottom: 20px;">
+    🔗 Salin Link Download Aplikasi Ini
+  </button>
+
+  <!-- Deskripsi Singkat -->
+  <div style="border-top: 1px solid #f1f5f9; padding-top: 16px; margin-bottom: 16px;">
+    <h4 style="font-size: 14px; margin: 0 0 6px; color: #0f172a;">📝 Keterangan Aplikasi</h4>
+    <p id="saDesc" style="font-size: 13.5px; line-height: 1.6; color: #475569; margin: 0;"></p>
   </div>
 
   <!-- Galeri Splash & Screenshot -->
-  <div style="margin-bottom: 20px;">
-    <h4 style="font-size: 14px; margin: 0 0 10px; color: #1e293b;">📱 Tampilan Aplikasi</h4>
+  <div id="saGalleryWrap" style="margin-bottom: 18px;">
+    <h4 style="font-size: 14px; margin: 0 0 8px; color: #0f172a;">📱 Tampilan Aplikasi</h4>
     <div id="saGallery" style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px;"></div>
   </div>
 
-  <!-- Fitur Utama & Kelebihan Pro -->
+  <!-- Fitur Utama -->
   <div style="background: #f8fafc; padding: 14px; border-radius: 12px; margin-bottom: 14px;">
-    <h4 style="font-size: 14px; margin: 0 0 8px; color: #1e293b;">✨ Fitur Utama</h4>
+    <h4 style="font-size: 14px; margin: 0 0 8px; color: #0f172a;">✨ Fitur Utama</h4>
     <ul id="saMainFeatures" style="margin: 0; padding-left: 18px; font-size: 13px; color: #475569; line-height: 1.6;"></ul>
   </div>
 
+  <!-- Kelebihan Berbayar -->
   <div id="saProBox" style="background: #fef2f2; padding: 14px; border-radius: 12px; margin-bottom: 18px;">
     <h4 style="font-size: 14px; margin: 0 0 8px; color: #991b1b;">👑 Kelebihan Versi Berbayar (<span id="saPriceTitle"></span>)</h4>
     <ul id="saProFeatures" style="margin: 0; padding-left: 18px; font-size: 13px; color: #7f1d1d; line-height: 1.6;"></ul>
   </div>
 
-  <!-- Navigasi Kembali ke Katalog Lengkap -->
+  <!-- Link Kembali ke Toko Utama -->
   <div style="text-align: center; border-top: 1px solid #e2e8f0; padding-top: 14px;">
-    <a href="?" style="font-size: 13px; color: #64748b; text-decoration: none;">← Lihat Semua Aplikasi Lainnya di AmandaStore</a>
+    <a href="/" style="font-size: 13px; color: #64748b; text-decoration: none;">← Lihat Semua Aplikasi di AmandaStore</a>
   </div>
 </div>
 
 <script>
-  // Fungsi helper untuk menyalin link aplikasi (bisa dipanggil dari mana saja)
-  function copyAppDownloadLink(appSlugOrId, btnElement) {
-    const baseUrl = window.location.origin + window.location.pathname;
-    const shareUrl = `${baseUrl}?app=${encodeURIComponent(appSlugOrId)}`;
+  function copyAppDownloadLink(slugOrName, btnEl) {
+    const cleanSlug = String(slugOrName).trim().replace(/\s+/g, "-");
+    const shareUrl = `${window.location.origin}/${encodeURIComponent(cleanSlug)}`;
 
     navigator.clipboard.writeText(shareUrl).then(() => {
-      if (btnElement) {
-        const originalText = btnElement.innerHTML;
-        btnElement.innerHTML = "✅ Link Berhasil Disalin!";
-        btnElement.style.background = "#dcfce7";
-        btnElement.style.color = "#166534";
-        btnElement.style.borderColor = "#86efac";
+      if (btnEl) {
+        const oldHtml = btnEl.innerHTML;
+        btnEl.innerHTML = "✅ Link Berhasil Disalin!";
+        btnEl.style.background = "#dcfce7";
+        btnEl.style.color = "#166534";
         setTimeout(() => {
-          btnElement.innerHTML = originalText;
-          btnElement.style.background = "#f1f5f9";
-          btnElement.style.color = "#0f172a";
-          btnElement.style.borderColor = "#cbd5e1";
+          btnEl.innerHTML = oldHtml;
+          btnEl.style.background = "#f8fafc";
+          btnEl.style.color = "#334155";
         }, 2000);
-      } else {
-        alert("Link download berhasil disalin:\n" + shareUrl);
       }
     }).catch(() => {
-      prompt("Salin link download berikut:", shareUrl);
+      prompt("Salin link berikut:", shareUrl);
     });
   }
 
   (function activateSingleDownloadMode() {
     const params = new URLSearchParams(window.location.search);
-    const targetParam = params.get("app");
-    if (!targetParam) return;
+    const pathSlug = decodeURIComponent(window.location.pathname).replace(/^\/+|\/+$/g, "");
+    const targetParam = params.get("app") || pathSlug;
+
+    if (!targetParam || targetParam.toLowerCase() === "index.html") return;
 
     const appList = typeof apps !== "undefined" ? apps : [];
+    const normalize = (str) => String(str || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const targetNorm = normalize(targetParam);
+
+    // Cocokkan berdasarkan ID, slug, atau nama aplikasi (contoh: Kampoeng-Tahfidz-Cilik)
     const app = appList.find(item =>
       String(item.id) === targetParam ||
-      (item.slug && item.slug.toLowerCase() === targetParam.toLowerCase())
+      (item.slug && normalize(item.slug) === targetNorm) ||
+      normalize(item.name) === targetNorm
     );
 
     if (!app) return;
 
-    // Sembunyikan seluruh elemen katalog utama AmandaStore
+    // Sembunyikan seluruh katalog utama
     Array.from(document.body.children).forEach(el => {
       if (el.id !== "singleAppPage" && el.tagName !== "SCRIPT") {
         el.style.display = "none";
       }
     });
 
-    // Isi data dasar aplikasi
+    // Isi data aplikasi
     document.title = `Download ${app.name} - AmandaStore`;
     const iconBox = document.getElementById("saIconBox");
     iconBox.textContent = app.icon;
-    iconBox.style.backgroundColor = app.bgColor || "#f1f5f9";
+    iconBox.style.backgroundColor = app.bgColor || "#e8f5e9";
 
     document.getElementById("saCategory").textContent = `${app.categoryIcon || ""} ${app.category}`;
     if (app.isOriginal) document.getElementById("saOriginalBadge").style.display = "inline-block";
     if (app.isOffline) document.getElementById("saOfflineBadge").style.display = "inline-block";
 
     document.getElementById("saName").textContent = app.name;
-    document.getElementById("saMeta").textContent = `${app.developer} • v${app.version} • ⭐ ${app.rating}`;
+    document.getElementById("saDev").textContent = app.developer;
+    document.getElementById("saMeta").textContent = `${app.rating} ★ • ${app.size} • v${app.version}`;
     document.getElementById("saDesc").textContent = app.shortDescription;
     document.getElementById("saSize").textContent = app.size;
     document.getElementById("saFreeBtn").href = app.freeUrl;
 
-    // Aktifkan tombol Salin Link Download
+    // Tombol Salin Link
     const copyBtn = document.getElementById("saCopyBtn");
-    const identifier = app.slug ? app.slug : app.id;
-    copyBtn.addEventListener("click", () => copyAppDownloadLink(identifier, copyBtn));
+    const slugForLink = app.slug || app.name.replace(/\s+/g, "-");
+    copyBtn.addEventListener("click", () => copyAppDownloadLink(slugForLink, copyBtn));
 
-    // Cek versi Pro
+    // Atur Versi Berbayar (sembunyikan jika proPrice kosong)
     const hasPro = app.proPrice && String(app.proPrice).trim() !== "";
     const proBtn = document.getElementById("saProBtn");
     const proBox = document.getElementById("saProBox");
@@ -1227,9 +1242,8 @@
     if (hasPro) {
       document.getElementById("saPrice").textContent = app.proPrice;
       document.getElementById("saPriceTitle").textContent = app.proPrice;
-
-      const waNumber = "6281234567890"; // <-- Ganti dengan nomor WhatsApp Anda
-      const waMsg = encodeURIComponent(`Halo Admin AmandaStore, saya tertarik membeli versi Pro aplikasi *${app.name}* (${app.proPrice}).`);
+      const waNumber = "6281234567890"; // <-- Ganti nomor WA admin Anda
+      const waMsg = encodeURIComponent(`Halo Admin AmandaStore, saya ingin membeli versi Berbayar aplikasi *${app.name}* (${app.proPrice}).`);
       proBtn.href = `https://wa.me{waNumber}?text=${waMsg}`;
 
       const proList = document.getElementById("saProFeatures");
@@ -1245,20 +1259,25 @@
     } else {
       proBtn.style.display = "none";
       proBox.style.display = "none";
+      document.getElementById("saActionGrid").style.gridTemplateColumns = "1fr";
     }
 
-    // Render Splash Screen & Screenshots
+    // Galeri Gambar
     const gallery = document.getElementById("saGallery");
     const images = [app.splashImg, ...(app.screenshots || [])].filter(Boolean);
-    images.forEach(url => {
-      const img = document.createElement("img");
-      img.src = url;
-      img.alt = app.name;
-      img.style.cssText = "height: 180px; border-radius: 10px; border: 1px solid #e2e8f0; object-fit: cover;";
-      gallery.appendChild(img);
-    });
+    if (images.length > 0) {
+      images.forEach(url => {
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = app.name;
+        img.style.cssText = "height: 170px; border-radius: 10px; border: 1px solid #e2e8f0; object-fit: cover;";
+        gallery.appendChild(img);
+      });
+    } else {
+      document.getElementById("saGalleryWrap").style.display = "none";
+    }
 
-    // Render Fitur Utama
+    // Fitur Utama
     const mainList = document.getElementById("saMainFeatures");
     (app.mainFeatures || []).forEach(feat => {
       const li = document.createElement("li");
