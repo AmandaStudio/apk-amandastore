@@ -711,6 +711,45 @@
           "Export rapor bulanan santri ke format PDF siap cetak"
         ]
       },
+
+{
+  id: 2,
+  slug: "kampoeng-tahfidz", // <-- Tambahan agar link bisa pakai ?app=kampoeng-tahfidz
+  name: "Kampoeng Tahfidz Cilik",
+  developer: "AmandaStudio",
+  category: "Religi",
+  categoryIcon: "🕌",
+  icon: "🕌",
+  bgColor: "#e8f5e9",
+  rating: "4.9",
+  size: "6.4 MB",
+  version: "1.0.0",
+  isOriginal: true,
+  isOffline: true,
+  freeUrl: "https://github.com",
+  proPrice: "Rp 49.000",
+  shortDescription: "Portal Wali Santri & Rapor Tahfidz lengkap dengan rekap hafalan, jadwal kegiatan, serta export rapor PDF, PNG, dan Excel secara offline.",
+  mainFeatures: [
+    "Kartu kontrol setoran hafalan & muraja'ah santri",
+    "Export rapor tahfidz ke format PDF, PNG, dan Excel",
+    "Rekap perkembangan santri otomatis untuk wali santri",
+    "Dapat digunakan 100% offline tanpa kuota internet"
+  ],
+  splashImg: "https://placehold.co",
+  screenshots: [
+    "https://placehold.co",
+    "https://placehold.co",
+    "https://placehold.co"
+  ],
+  proFeatures: [
+    "Export rapor santri tanpa watermark & siap cetak",
+    "Manajemen data santri tanpa batas jumlah",
+    "Backup dan restore database hafalan santri",
+    "Dukungan pembaruan fitur prioritas"
+  ]
+},
+
+      
       {
         id: 3,
         name: "Bank Soal SMA & UTBK",
@@ -1056,6 +1095,149 @@
     injectDynamicSchema();
 
   </script>
+ <!-- Tampilan Khusus Single App Download (Otomatis muncul jika ada ?app=...) -->
+<div id="singleAppPage" style="display: none; max-width: 540px; margin: 24px auto; padding: 22px; background: #ffffff; border-radius: 18px; box-shadow: 0 12px 30px rgba(0,0,0,0.08); font-family: system-ui, -apple-system, sans-serif; color: #0f172a;">
+  <!-- Header Info Aplikasi -->
+  <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+    <div id="saIconBox" style="width: 72px; height: 72px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 36px; flex-shrink: 0;"></div>
+    <div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;">
+        <span id="saCategory" style="font-size: 12px; font-weight: 600; background: #f1f5f9; color: #334155; padding: 2px 10px; border-radius: 99px;"></span>
+        <span id="saOriginalBadge" style="display: none; font-size: 12px; font-weight: 600; background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 99px;">✓ Original</span>
+        <span id="saOfflineBadge" style="display: none; font-size: 12px; font-weight: 600; background: #e0f2fe; color: #075985; padding: 2px 8px; border-radius: 99px;">📶 Offline</span>
+      </div>
+      <h1 id="saName" style="font-size: 20px; font-weight: 700; margin: 0 0 2px;"></h1>
+      <p id="saMeta" style="font-size: 13px; color: #64748b; margin: 0;"></p>
+    </div>
+  </div>
+
+  <!-- Deskripsi -->
+  <p id="saDesc" style="font-size: 14px; line-height: 1.6; color: #334155; margin-bottom: 18px;"></p>
+
+  <!-- Tombol Aksi Utama -->
+  <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px;">
+    <a id="saFreeBtn" href="#" style="display: flex; align-items: center; justify-content: center; gap: 8px; background: #0f172a; color: #ffffff; text-decoration: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 15px;">
+      ⬇ Download APK Gratis (<span id="saSize"></span>)
+    </a>
+    <a id="saProBtn" href="#" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 8px; background: #dc2626; color: #ffffff; text-decoration: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 15px;">
+      💵 Beli Versi Pro via WhatsApp (<span id="saPrice"></span>)
+    </a>
+  </div>
+
+  <!-- Galeri Splash & Screenshot -->
+  <div style="margin-bottom: 20px;">
+    <h4 style="font-size: 14px; margin: 0 0 10px; color: #1e293b;">📱 Tampilan Aplikasi</h4>
+    <div id="saGallery" style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px;"></div>
+  </div>
+
+  <!-- Fitur Utama & Kelebihan Pro -->
+  <div style="background: #f8fafc; padding: 14px; border-radius: 12px; margin-bottom: 14px;">
+    <h4 style="font-size: 14px; margin: 0 0 8px; color: #1e293b;">✨ Fitur Utama</h4>
+    <ul id="saMainFeatures" style="margin: 0; padding-left: 18px; font-size: 13px; color: #475569; line-height: 1.6;"></ul>
+  </div>
+
+  <div id="saProBox" style="background: #fef2f2; padding: 14px; border-radius: 12px; margin-bottom: 18px;">
+    <h4 style="font-size: 14px; margin: 0 0 8px; color: #991b1b;">👑 Kelebihan Versi Berbayar (<span id="saPriceTitle"></span>)</h4>
+    <ul id="saProFeatures" style="margin: 0; padding-left: 18px; font-size: 13px; color: #7f1d1d; line-height: 1.6;"></ul>
+  </div>
+
+  <!-- Navigasi Kembali ke Katalog Lengkap -->
+  <div style="text-align: center; border-top: 1px solid #e2e8f0; padding-top: 14px;">
+    <a href="?" style="font-size: 13px; color: #64748b; text-decoration: none;">← Lihat Semua Aplikasi Lainnya di AmandaStore</a>
+  </div>
+</div>
+
+<script>
+  (function activateSingleDownloadMode() {
+    const params = new URLSearchParams(window.location.search);
+    const targetParam = params.get("app");
+    if (!targetParam) return;
+
+    // Ganti 'apps' jika nama variabel array aplikasi di index.html Anda berbeda
+    const appList = typeof apps !== "undefined" ? apps : [];
+    const app = appList.find(item =>
+      String(item.id) === targetParam ||
+      (item.slug && item.slug.toLowerCase() === targetParam.toLowerCase())
+    );
+
+    if (!app) return;
+
+    // Sembunyikan seluruh elemen katalog utama AmandaStore
+    Array.from(document.body.children).forEach(el => {
+      if (el.id !== "singleAppPage" && el.tagName !== "SCRIPT") {
+        el.style.display = "none";
+      }
+    });
+
+    // Isi data dasar aplikasi
+    document.title = `Download ${app.name} - AmandaStore`;
+    const iconBox = document.getElementById("saIconBox");
+    iconBox.textContent = app.icon;
+    iconBox.style.backgroundColor = app.bgColor || "#f1f5f9";
+
+    document.getElementById("saCategory").textContent = `${app.categoryIcon || ""} ${app.category}`;
+    if (app.isOriginal) document.getElementById("saOriginalBadge").style.display = "inline-block";
+    if (app.isOffline) document.getElementById("saOfflineBadge").style.display = "inline-block";
+
+    document.getElementById("saName").textContent = app.name;
+    document.getElementById("saMeta").textContent = `${app.developer} • v${app.version} • ⭐ ${app.rating}`;
+    document.getElementById("saDesc").textContent = app.shortDescription;
+    document.getElementById("saSize").textContent = app.size;
+    document.getElementById("saFreeBtn").href = app.freeUrl;
+
+    // Cek apakah aplikasi memiliki versi Pro (proPrice terisi)
+    const hasPro = app.proPrice && String(app.proPrice).trim() !== "";
+    const proBtn = document.getElementById("saProBtn");
+    const proBox = document.getElementById("saProBox");
+
+    if (hasPro) {
+      document.getElementById("saPrice").textContent = app.proPrice;
+      document.getElementById("saPriceTitle").textContent = app.proPrice;
+
+      const waNumber = "6281234567890"; // <-- Ganti dengan nomor WhatsApp Anda
+      const waMsg = encodeURIComponent(`Halo Admin AmandaStore, saya tertarik membeli versi Pro aplikasi *${app.name}* (${app.proPrice}).`);
+      proBtn.href = `https://wa.me{waNumber}?text=${waMsg}`;
+
+      const proList = document.getElementById("saProFeatures");
+      if (app.proFeatures && app.proFeatures.length > 0) {
+        app.proFeatures.forEach(feat => {
+          const li = document.createElement("li");
+          li.textContent = feat;
+          proList.appendChild(li);
+        });
+      } else {
+        proBox.style.display = "none";
+      }
+    } else {
+      // Sembunyikan tombol Beli Pro dan kotak Kelebihan Pro jika hanya tersedia versi gratis
+      proBtn.style.display = "none";
+      proBox.style.display = "none";
+    }
+
+    // Render Splash Screen & Screenshots
+    const gallery = document.getElementById("saGallery");
+    const images = [app.splashImg, ...(app.screenshots || [])].filter(Boolean);
+    images.forEach(url => {
+      const img = document.createElement("img");
+      img.src = url;
+      img.alt = app.name;
+      img.style.cssText = "height: 180px; border-radius: 10px; border: 1px solid #e2e8f0; object-fit: cover;";
+      gallery.appendChild(img);
+    });
+
+    // Render Fitur Utama
+    const mainList = document.getElementById("saMainFeatures");
+    (app.mainFeatures || []).forEach(feat => {
+      const li = document.createElement("li");
+      li.textContent = feat;
+      mainList.appendChild(li);
+    });
+
+    // Tampilkan halaman khusus unduhan
+    document.getElementById("singleAppPage").style.display = "block";
+  })();
+</script>
+
 </body>
 </html>
 
