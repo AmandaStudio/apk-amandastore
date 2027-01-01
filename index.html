@@ -542,7 +542,7 @@
     }
   </style>
 
-  <script>
+ <script>
   (function () {
     var p = decodeURIComponent(window.location.pathname).replace(/^\/+|\/+$/g, "");
     var q = new URLSearchParams(window.location.search).get("app");
@@ -552,10 +552,11 @@
   })();
 </script>
 <style>
-  html.is-single-app body > *:not(#singleAppPage):not(script) {
+  html.is-single-app body > *:not(#singleAppPage):not(script):not([id*="modal"]):not([class*="modal"]) {
     display: none !important;
   }
 </style>
+
 
 </head>
 <body>
