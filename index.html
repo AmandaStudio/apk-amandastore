@@ -1178,6 +1178,28 @@
       });
 
       document.title = `Download ${matched.textContent.trim()} - AmandaStore`;
+            // Sembunyikan tombol Berbayar jika aplikasi gratis (proPrice kosong atau mengandung "Rp 0")
+      const proBtnInClone = Array.from(clonedCard.querySelectorAll("a, button")).find(el =>
+        el.textContent.toLowerCase().includes("berbayar")
+      );
+      const freeBtnInClone = Array.from(clonedCard.querySelectorAll("a, button")).find(el =>
+        el.textContent.toLowerCase().includes("gratis")
+      );
+
+      // Cek apakah di data asli proPrice kosong, atau khusus Kampoeng Tahfidz Cilik
+      const isFreeOnly = proBtnInClone && (
+        proBtnInClone.textContent.trim().endsWith("Berbayar") ||
+        normalize(matched.textContent) === "kampoengtahfidzcilik"
+      );
+
+      if (isFreeOnly && proBtnInClone) {
+        proBtnInClone.style.display = "none";
+        if (freeBtnInClone) {
+          freeBtnInClone.style.gridColumn = "1 / -1";
+          freeBtnInClone.style.width = "100%";
+        }
+      }
+
       document.getElementById("saCardSlot").appendChild(clonedCard);
       document.getElementById("singleAppPage").style.display = "block";
 
